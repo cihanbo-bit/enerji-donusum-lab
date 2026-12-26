@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10151e"><title>ENERJİ // Dönüşüm Laboratuvarı</title>
+<style>
+:root{--bg:#10151e;--panel:#192230;--panel2:#202d3d;--ink:#f4f0e7;--muted:#a9b5c4;--gold:#f4b84d;--blue:#62b8ff;--green:#76d6ae;--line:#344354;--red:#ff927a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#25364b 0,#10151e 45%);color:var(--ink);font:15px/1.55 Inter,system-ui,Arial,sans-serif}
+header{padding:28px max(20px,calc((100vw - 1120px)/2)) 24px;border-bottom:1px solid var(--line)}
+.topline{display:flex;justify-content:space-between;gap:12px;color:var(--gold);font-size:11px;letter-spacing:.2em;font-weight:800;text-transform:uppercase}
+h1{font-size:clamp(43px,9vw,88px);line-height:.86;letter-spacing:-.075em;margin:27px 0 15px;font-weight:950}h1 span{color:var(--gold)}
+header p{max-width:700px;color:var(--muted);margin:0}
+main{max-width:1120px;margin:auto;padding:26px 20px 60px}
+.eyebrow{color:var(--gold);font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:850}
+h2{font-size:clamp(24px,4vw,35px);letter-spacing:-.045em;margin:4px 0 8px}
+.sub{color:var(--muted);margin:0 0 18px;font-size:14px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:18px 0}
+button{font:inherit;cursor:pointer}.tab{background:#172130;color:var(--ink);border:1px solid var(--line);padding:13px;border-radius:12px;text-align:left;font-weight:800;transition:.2s}
+.tab small{display:block;color:var(--gold);font-size:10px;letter-spacing:.12em;margin-bottom:4px}.tab.active{background:var(--gold);color:#171a20;border-color:var(--gold)}.tab.active small{color:#5c4219}
+.lab{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.card{background:linear-gradient(145deg,#1b2736,#151e2b);border:1px solid var(--line);border-radius:18px;padding:20px;min-width:0}
+.stage{min-height:360px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;background:radial-gradient(circle at 50% 47%,#33465a,#111a27 65%);border-radius:14px;padding:18px}
+.stage:before,.stage:after{content:"";position:absolute;border:1px solid #ffffff17;border-radius:50%;width:280px;height:280px;left:50%;top:50%;transform:translate(-50%,-50%)}.stage:after{width:210px;height:210px}
+.stagehead,.stagefoot{position:relative;z-index:2;display:flex;justify-content:space-between;color:#bdc9d7;font-size:10px;letter-spacing:.14em;text-transform:uppercase}
+.machine{position:relative;z-index:2;display:grid;place-items:center;min-height:220px}
+.machine .emoji{font-size:clamp(75px,12vw,125px);filter:drop-shadow(0 0 22px #f4b84d66);animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-9px)}}
+.energy-orbit{position:absolute;width:190px;height:190px;border:2px dashed #f4b84d80;border-radius:50%;animation:spin 18s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.machine .beam{position:absolute;width:75%;height:2px;background:linear-gradient(90deg,transparent,var(--gold),var(--blue),transparent);filter:drop-shadow(0 0 8px var(--gold));animation:beam 2s linear infinite}
+@keyframes beam{0%{transform:translateX(-40%);opacity:.1}50%{opacity:1}100%{transform:translateX(40%);opacity:.1}}
+.stagecaption{position:relative;z-index:2;text-align:center;font-weight:900;font-size:20px}
+.stagecaption span{display:block;color:var(--gold);font-size:11px;letter-spacing:.14em;margin-top:4px}
+.right h3{font-size:23px;letter-spacing:-.04em;margin:3px 0 8px}.right p{color:var(--muted);font-size:14px}
+.chain{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin:17px 0}
+.node{padding:9px 11px;background:#26364a;border:1px solid #3b536b;border-radius:8px;font-size:12px;font-weight:800;color:#dcecff}.arr{color:var(--gold);font-weight:900}
+.controls{border-top:1px solid var(--line);padding-top:15px;margin-top:15px}
+.control{margin:14px 0}.control label{display:flex;justify-content:space-between;gap:10px;font-size:13px;font-weight:750}.control output{color:var(--gold);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--gold);margin-top:10px}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}.metric{background:#111a27;border:1px solid var(--line);padding:12px;border-radius:10px}.metric strong{display:block;font-size:clamp(19px,3vw,27px);letter-spacing:-.04em}.metric small{color:var(--muted);font-size:10px}
+.barbox{margin-top:15px}.barlabel{display:flex;justify-content:space-between;color:var(--muted);font-size:11px}.bar{height:13px;border-radius:20px;background:#354353;overflow:hidden;margin:7px 0 12px}.bar>i{display:block;height:100%;width:20%;background:linear-gradient(90deg,var(--gold),var(--green));border-radius:20px;transition:width .25s}
+.explain{background:#111a27;border-left:3px solid var(--gold);padding:12px 14px;color:#d6dfeb;font-size:12px;border-radius:0 8px 8px 0;margin-top:15px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px}
+.types{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}.type{background:#111a27;border:1px solid var(--line);border-radius:10px;padding:12px 9px;text-align:center}.type b{display:block;font-size:22px}.type span{font-size:11px;color:var(--muted)}
+.law{background:linear-gradient(120deg,#3a2c18,#1c2633);border:1px solid #8a6b38}.equation{font-size:clamp(25px,5vw,43px);color:var(--gold);font-weight:900;letter-spacing:-.04em;margin:14px 0}.law p{color:#d9d1c3;font-size:13px}
+.quiz{margin-top:28px}.qtop{display:flex;justify-content:space-between;gap:10px;align-items:center}.progress{height:5px;background:#344354;border-radius:10px;overflow:hidden;margin:13px 0}.progress i{display:block;height:100%;width:0;background:var(--gold);transition:width .2s}
+#question{font-size:18px;font-weight:800;margin:18px 0 12px}.answers{display:grid;grid-template-columns:1fr 1fr;gap:9px}.answer{border:1px solid var(--line);background:#111a27;color:var(--ink);border-radius:10px;padding:13px;text-align:left}.answer:hover{border-color:var(--gold)}.answer.good{border-color:var(--green);background:#16372e}.answer.bad{border-color:var(--red);background:#3b2525}.answer:disabled{cursor:default}
+#feedback{min-height:28px;color:var(--gold);font-size:13px;margin-top:12px}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:10px}.action{border:1px solid var(--gold);background:var(--gold);color:#171a20;font-weight:850;padding:11px 15px;border-radius:9px}.action.secondary{background:transparent;color:var(--ink);border-color:var(--line)}
+footer{text-align:center;border-top:1px solid var(--line);padding:22px;color:var(--muted);font-size:11px;letter-spacing:.1em}
+@media(max-width:760px){.lab,.grid2{grid-template-columns:1fr}.tabs{grid-template-columns:1fr 1fr}.stage{min-height:280px}.metrics{grid-template-columns:1fr 1fr 1fr}}
+@media(max-width:430px){.metrics{grid-template-columns:1fr 1fr}.answers{grid-template-columns:1fr}.topline{font-size:9px}}
+</style></head>
+<body>
+<header><div class="topline"><span>FİZİK / 10. SINIF</span><span>ETKİLEŞİMLİ DENEY DOSYASI · 01</span></div><h1>ENERJİ<span>.</span><br>DÖNÜŞÜMÜ</h1><p>Bir sistemde enerji nereden gelir, hangi biçimlere dönüşür ve nereye aktarılır? Değişkenleri kontrol et; enerji akışını kendi deneyinle keşfet.</p></header>
+<main>
+<section><div class="eyebrow">01 / DENEYİNİ SEÇ</div><h2>Enerji dönüşüm istasyonları</h2><p class="sub">Bir düzenek seç. Değişkeni hareket ettir ve enerji dağılımındaki değişimi izle.</p>
+<div class="tabs">
+<button class="tab active" data-id="solar"><small>İSTASYON 01</small>☀ Güneş paneli</button>
+<button class="tab" data-id="hydro"><small>İSTASYON 02</small>≈ Hidroelektrik</button>
+<button class="tab" data-id="bulb"><small>İSTASYON 03</small>◉ Ampul</button>
+<button class="tab" data-id="car"><small>İSTASYON 04</small>↗ Otomobil</button>
+</div>
+<div class="lab">
+<div class="card"><div class="stage"><div class="stagehead"><span id="stationNo">STATION / 01</span><span>LIVE MODEL</span></div><div class="machine"><div class="energy-orbit"></div><div class="emoji" id="emoji">☀️</div><div class="beam"></div></div><div class="stagecaption" id="stageName">GÜNEŞ PANELİ<span id="stageSub">IŞIK → ELEKTRİK</span></div></div></div>
+<div class="card right"><div class="eyebrow" id="category">YENİLENEBİLİR ENERJİ</div><h3 id="title">Işığın elektrik enerjisine dönüşmesi</h3><p id="desc">Güneş hücreleri ışığı soğurur ve elektrik enerjisi üretir. Gelen enerjinin tamamı elektriğe dönüşmez; bir bölümü yansır veya ısı olarak aktarılır.</p>
+<div class="chain" id="chain"></div>
+<div class="controls"><div class="eyebrow">DENEY DEĞİŞKENİ</div><div class="control"><label><span id="sliderName">Gelen ışık enerjisi</span><output id="sliderOut">1000 J</output></label><input id="slider" type="range" min="100" max="2000" step="50" value="1000"></div>
+<div class="metrics"><div class="metric"><strong id="inputMetric">1000 J</strong><small>GİREN ENERJİ</small></div><div class="metric"><strong id="usefulMetric">200 J</strong><small id="usefulName">ELEKTRİK</small></div><div class="metric"><strong id="lossMetric">800 J</strong><small id="lossName">DİĞER AKTARIM</small></div></div>
+<div class="barbox"><div class="barlabel"><span>Yararlı enerji</span><b id="percent">20%</b></div><div class="bar"><i id="barUseful"></i></div><div class="barlabel"><span>Diğer enerji aktarımı</span><b id="lossPercent">80%</b></div><div class="bar"><i id="barLoss" style="background:linear-gradient(90deg,#62b8ff,#7d91b0)"></i></div></div>
+<div class="explain" id="explain"></div>
+</div></div>
+</div></section>
+<div class="grid2">
+<section class="card"><div class="eyebrow">02 / TEMEL BİLGİ</div><h2>Enerji türlerini tanı</h2><p class="sub">Enerji farklı biçimlerde bulunabilir ve sistemler arasında aktarılabilir.</p><div class="types">
+<div class="type"><b>☀</b><span>Işık enerjisi</span></div><div class="type"><b>♨</b><span>Isı / iç enerji</span></div><div class="type"><b>ϟ</b><span>Elektrik enerjisi</span></div><div class="type"><b>➤</b><span>Kinetik enerji</span></div><div class="type"><b>⌁</b><span>Potansiyel enerji</span></div><div class="type"><b>◉</b><span>Kimyasal enerji</span></div><div class="type"><b>〰</b><span>Ses enerjisi</span></div><div class="type"><b>☢</b><span>Nükleer enerji</span></div><div class="type"><b>⚙</b><span>Mekanik enerji</span></div>
+</div></section>
+<section class="card law"><div class="eyebrow">03 / DEĞİŞMEYEN İLKE</div><h2>Enerji korunumu</h2><div class="equation">E<sub>ilk</sub> = E<sub>son</sub></div><p>Enerji yoktan var edilemez, yok edilemez. Bir sistemde enerji bir biçimden başka bir biçime dönüşür veya sistem sınırından çevreye aktarılır.</p><p><b>Önemli:</b> “Enerji kaybı” günlük dilde kullanılır; fiziksel olarak enerji yok olmaz. Çoğu zaman çevreye, kullanılması daha zor olan iç enerji biçiminde aktarılır.</p></section>
+</div>
+<section class="card quiz"><div class="qtop"><div><div class="eyebrow">04 / BİLGİNİ TEST ET</div><h2>Enerji avcısı</h2></div><div class="eyebrow" id="score">PUAN: 0 / 5</div></div><div class="progress"><i id="progress"></i></div><div id="question">Bir hidroelektrik santralinde yüksekteki suyun sahip olduğu enerji türü hangisidir?</div><div class="answers" id="answers"></div><div id="feedback" aria-live="polite"></div><div class="actions"><button class="action secondary" id="restart">Testi baştan başlat</button></div></section>
+</main><footer>ENERJİ // DÖNÜŞÜM LABORATUVARI · 10. SINIF FİZİK</footer>
+<script>
+const models={
+solar:{no:"01",emoji:"☀️",name:"GÜNEŞ PANELİ",sub:"IŞIK → ELEKTRİK",cat:"YENİLENEBİLİR ENERJİ",title:"Işığın elektrik enerjisine dönüşmesi",desc:"Güneş hücreleri ışığı soğurur ve elektrik enerjisi üretir. Gelen enerjinin tamamı elektriğe dönüşmez; bir bölümü yansır veya ısı olarak aktarılır.",chain:["Işık enerjisi","Elektrik enerjisi"],slider:"Gelen ışık enerjisi",unit:"J",min:100,max:2000,step:50,value:1000,eff:.20,use:"ELEKTRİK",loss:"ISI / YANSIMA",explain:"Model varsayımı: %20 dönüşüm verimi. Örneğin 1000 J ışık enerjisi alan panel 200 J elektrik enerjisi üretir; kalan 800 J çevreye farklı yollarla aktarılır."},
+hydro:{no:"02",emoji:"🌊",name:"HİDROELEKTRİK",sub:"POTANSİYEL → KİNETİK → ELEKTRİK",cat:"ENERJİ ÜRETİMİ",title:"Suyun hareketinden elektrik üretimi",desc:"Barajda yüksekte tutulan suyun çekim potansiyel enerjisi vardır. Su akarken kinetik enerjiye, türbin dönerken mekanik enerjiye ve jeneratörde elektrik enerjisine dönüşür.",chain:["Çekim potansiyel","Kinetik","Mekanik","Elektrik"],slider:"Suyun başlangıç enerjisi",unit:"J",min:100,max:2000,step:50,value:1000,eff:.85,use:"ELEKTRİK",loss:"ISI / SES vb.",explain:"Model varsayımı: toplam verim %85. 1000 J başlangıç enerjisinin 850 J kadarı elektrik enerjisine dönüşür; geri kalanı sürtünme, türbülans, ses ve ısınma gibi yollarla çevreye aktarılır."},
+bulb:{no:"03",emoji:"💡",name:"AMPUL",sub:"ELEKTRİK → IŞIK + ISI",cat:"ELEKTRİKSEL SİSTEM",title:"Elektrik enerjisinden ışık ve ısı",desc:"Ampulün içindeki sistem elektrik enerjisini ışık enerjisine dönüştürür. Aynı anda ampul ve çevresi ısınır. Işık ve ısı payları ampulün türüne göre değişir.",chain:["Elektrik enerjisi","Işık + iç enerji"],slider:"Ampule verilen enerji",unit:"J",min:100,max:2000,step:50,value:1000,eff:.10,use:"IŞIK",loss:"ISI",explain:"Örnek model: enerjinin %10'u ışık, %90'ı ısı olarak çevreye aktarılıyor kabul edilmiştir. Bu oran akkor ve LED ampullerde aynı değildir."},
+car:{no:"04",emoji:"🚗",name:"OTOMOBİL",sub:"KİMYASAL → HAREKET + ISI",cat:"GÜNLÜK YAŞAMDA ENERJİ",title:"Yakıtın kimyasal enerjisinden harekete",desc:"Yakıtın kimyasal enerjisi motor içinde dönüşür. Enerjinin bir bölümü aracı hareket ettirmeye yarar; bir bölümü motorun, egzozun ve çevrenin iç enerjisini artırır.",chain:["Kimyasal enerji","İç enerji","Mekanik / kinetik"],slider:"Yakıtın kimyasal enerjisi",unit:"J",min:100,max:2000,step:50,value:1000,eff:.25,use:"HAREKET",loss:"ISI / SES vb.",explain:"Örnek model: yakıt enerjisinin %25'i hareket için yararlı mekanik enerjiye dönüşüyor kabul edilmiştir. Gerçek verim motor ve sürüş koşullarına bağlıdır."}
+};
+let active="solar";
+const el=id=>document.getElementById(id);
+function render(){
+ const m=models[active],s=el("slider");
+ el("stationNo").textContent="STATION / "+m.no;el("emoji").textContent=m.emoji;el("stageName").childNodes[0].textContent=m.name;el("stageSub").textContent=m.sub;
+ el("category").textContent=m.cat;el("title").textContent=m.title;el("desc").textContent=m.desc;
+ el("chain").innerHTML=m.chain.map((x,i)=>(i?'<span class="arr">→</span>':'')+'<span class="node">'+x+'</span>').join("");
+ el("sliderName").textContent=m.slider;s.min=m.min;s.max=m.max;s.step=m.step;s.value=m.value;
+ el("usefulName").textContent=m.use;el("lossName").textContent=m.loss;el("explain").textContent=m.explain;
+ document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.id===active));update();
+}
+function update(){
+ const m=models[active],v=+el("slider").value,u=Math.round(v*m.eff),l=v-u,p=Math.round(m.eff*100);
+ el("sliderOut").textContent=v+" J";el("inputMetric").textContent=v+" J";el("usefulMetric").textContent=u+" J";el("lossMetric").textContent=l+" J";
+ el("percent").textContent=p+"%";el("lossPercent").textContent=(100-p)+"%";el("barUseful").style.width=p+"%";el("barLoss").style.width=(100-p)+"%";
+}
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{active=b.dataset.id;render()}));el("slider").addEventListener("input",update);
+const qs=[
+{q:"Hidroelektrik santralinde barajda yüksekte tutulan su hangi enerjiye sahiptir?",a:["Çekim potansiyel enerjisi","Ses enerjisi","Kimyasal enerji","Işık enerjisi"],c:0,e:"Yüksekte bulunan su, Dünya'nın çekimi nedeniyle çekim potansiyel enerjisine sahiptir."},
+{q:"Bir ampul çalışırken elektrik enerjisi hangi enerji türlerine dönüşür?",a:["Yalnız kinetik","Işık ve iç enerji (ısı)","Yalnız kimyasal","Yalnız potansiyel"],c:1,e:"Ampul ışık yayar ve ısınır; yani elektrik enerjisi ışık ve iç enerjiye dönüşür."},
+{q:"Enerji korunumu yasasına göre hangisi doğrudur?",a:["Enerji zamanla yok olur","Enerji her zaman elektriğe dönüşür","Toplam enerji korunur, biçim değiştirebilir","Her dönüşümde enerji üretilir"],c:2,e:"Enerji yoktan var edilemez ve yok edilemez; dönüşür veya sistemler arasında aktarılır."},
+{q:"Bir sistemin verimi %40 ise verilen 500 J enerjinin ne kadarı yararlı enerjiye dönüşür?",a:["100 J","200 J","300 J","400 J"],c:1,e:"500 J × 0,40 = 200 J yararlı enerji. Kalan 300 J başka biçimlerde aktarılır."},
+{q:"Hareket eden otomobilin fren yapması sırasında kinetik enerji çoğunlukla neye dönüşür?",a:["Kimyasal enerjiye","Işık enerjisine","İç enerjiye (ısıya)","Çekim potansiyel enerjisine"],c:2,e:"Frenleme sırasında sürtünme, kinetik enerjinin büyük bölümünü fren ve çevrenin iç enerjisine dönüştürür."}
+];
+let qi=0,score=0,answered=false;
+function quiz(){
+ const q=qs[qi];answered=false;el("question").textContent=(qi+1)+". SORU — "+q.q;el("feedback").textContent="";el("progress").style.width=(qi/qs.length*100)+"%";el("score").textContent="PUAN: "+score+" / 5";
+ el("answers").innerHTML=q.a.map((a,i)=>'<button class="answer" data-i="'+i+'">'+a+'</button>').join("");
+ document.querySelectorAll(".answer").forEach(b=>b.addEventListener("click",()=>{
+ if(answered)return;answered=true;const ok=+b.dataset.i===q.c;if(ok)score++;b.classList.add(ok?"good":"bad");
+ document.querySelectorAll(".answer").forEach((x,i)=>{x.disabled=true;if(i===q.c)x.classList.add("good")});
+ el("score").textContent="PUAN: "+score+" / 5";el("feedback").textContent=(ok?"DOĞRU! ":"TEKRAR DÜŞÜN. ")+q.e;
+ const next=document.createElement("button");next.className="action";next.textContent=qi===qs.length-1?"Sonucu gör":"Sonraki soru";next.onclick=()=>{if(qi<qs.length-1){qi++;quiz()}else{el("question").textContent="Deney tamamlandı!";el("answers").innerHTML="";el("feedback").textContent="Sonucun: "+score+" / 5. "+(score>=4?"Harika çalışma!":"Konu kartlarını tekrar inceleyip yeniden deneyebilirsin.");el("progress").style.width="100%";next.remove()}};el("feedback").appendChild(document.createElement("br"));el("feedback").appendChild(next);
+ }));
+}
+el("restart").addEventListener("click",()=>{qi=0;score=0;quiz()});render();quiz();
+</script></body></html>
